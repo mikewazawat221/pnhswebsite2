@@ -1,0 +1,39 @@
+.achievement-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin: 10px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease-out;
+}
+
+.achievement-badge.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.achievement-badge svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.achievement-badge.gold svg {
+    filter: drop-shadow(0 2px 4px rgba(184, 134, 11, 0.3));
+}
+
+.achievement-badge.silver svg {
+    filter: drop-shadow(0 2px 4px rgba(128, 128, 128, 0.3));
+}
+
+.achievement-badge.bronze svg {
+    filter: drop-shadow(0 2px 4px rgba(139, 69, 19, 0.3));
+}
+
+.achievement-badge.standard svg {
+    filter: drop-shadow(0 2px 4px rgba(169, 169, 169, 0.3));
+}

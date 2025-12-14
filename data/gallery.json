@@ -1,0 +1,10 @@
+[
+  { "src": "https://placehold.co/800x600?text=Gallery+Image+1", "caption": "Gallery highlight 1", "alt": "Gallery Image" },
+  { "src": "https://placehold.co/800x600?text=Gallery+Image+2", "caption": "Gallery highlight 2", "alt": "Gallery Image" },
+  { "src": "https://placehold.co/800x600?text=Gallery+Image+3", "caption": "Gallery highlight 3", "alt": "Gallery Image" },
+  { "src": "https://placehold.co/800x600?text=Gallery+Image+4", "caption": "Gallery highlight 4", "alt": "Gallery Image" },
+  { "src": "https://placehold.co/800x600?text=Gallery+Image+5", "caption": "Gallery highlight 5", "alt": "Gallery Image" },
+  { "src": "https://placehold.co/800x600?text=Gallery+Image+6", "caption": "Gallery highlight 6", "alt": "Gallery Image" },
+  { "src": "https://placehold.co/800x600?text=Gallery+Image+7", "caption": "Gallery highlight 7", "alt": "Gallery Image" },
+  { "src": "https://placehold.co/800x600?text=Gallery+Image+8", "caption": "Gallery highlight 8", "alt": "Gallery Image" }
+]

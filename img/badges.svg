@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+  <defs>
+    <symbol id="badge-gold" viewBox="0 0 50 50">
+      <circle cx="25" cy="25" r="23" fill="#FFD700" stroke="#B8860B" stroke-width="2"/>
+      <path d="M25 10 L30 20 L41 22 L33 30 L35 41 L25 36 L15 41 L17 30 L9 22 L20 20 Z" fill="#B8860B"/>
+    </symbol>
+    <symbol id="badge-silver" viewBox="0 0 50 50">
+      <circle cx="25" cy="25" r="23" fill="#C0C0C0" stroke="#808080" stroke-width="2"/>
+      <path d="M25 12 L29 20 L38 21 L31.5 27 L33 36 L25 32 L17 36 L18.5 27 L12 21 L21 20 Z" fill="#808080"/>
+    </symbol>
+    <symbol id="badge-bronze" viewBox="0 0 50 50">
+      <circle cx="25" cy="25" r="23" fill="#CD7F32" stroke="#8B4513" stroke-width="2"/>
+      <path d="M25 15 L28 21 L35 22 L30 27 L31 34 L25 31 L19 34 L20 27 L15 22 L22 21 Z" fill="#8B4513"/>
+    </symbol>
+    <symbol id="badge-standard" viewBox="0 0 50 50">
+      <circle cx="25" cy="25" r="23" fill="#E8E8E8" stroke="#A9A9A9" stroke-width="2"/>
+      <path d="M25 15 L28 21 L35 22 L30 27 L31 34 L25 31 L19 34 L20 27 L15 22 L22 21 Z" fill="#A9A9A9"/>
+    </symbol>
+  </defs>
+</svg>

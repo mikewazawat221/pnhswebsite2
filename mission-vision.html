@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission and Vision - Pantukan National High School</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="lightbox.css">
+    <link rel="stylesheet" href="css/quiz-game.css">
+    <style>
+        .mission-vision-hero {
+            min-height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('img/482126755_3815795225397266_217022161480009676_n.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .mission-vision-content {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #800000;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .value-item i {
+            font-size: 2.5rem;
+            color: #800000;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .mission-vision-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="img/image.png" alt="">
+            <span>PANTUKAN NATIONAL HIGH SCHOOL</span>
+        </div>
+
+        <ul class="nav_items" id="nav_links">
+            <div class="item">
+                <li><a href="index.html#home">HOME</a></li>
+                <li><a href="index.html#services">SERVICES</a></li>
+                <li><a href="mission-vision.html">MISSION & VISION</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="index.html#about">ABOUT</a></li>
+                <li><a href="index.html#contact">CONTACT</a></li>
+            </div>
+        </ul>
+
+        <div class="nav_menu" id="menu_btn">
+            <i class="ri-menu-line"></i>
+        </div>
+    </nav>
+
+    <section class="background" id="mv-hero">
+        <video autoplay muted loop class="background-video">
+            <source src="img/pnhs vid background.mp4" type="video/mp4">
+        </video>
+        <div style="display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;min-height:50vh;padding:2rem">
+            <div>
+                <h1>Our Mission and Vision</h1>
+                <p>Guiding principles that shape our educational journey</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-vision-content">
+        <div class="card">
+            <h2>Our Mission</h2>
+            <p>To protect and promote the right of every Filipino to quality, equitable, culture-base, and complete basic education where students learn in child-friendly, gender sensitive, safe and motivating environment. Teachers facilitate learning and constantly nnurture every learner. administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen. Family community and other stakeholders are active engage and share resposibility for developing lifelong learners.</p>
+        </div>
+
+        <div class="card">
+            <h2>Our Vision</h2>
+            <p>We dream of filipinos who passionately love their country and whose competencies and values enable them to realize their full potential and contribute meaningfully to building the nation. As a learner-centered public instatution, the Department of Education contenuously improve itself to better service its stakeholders.</p>
+        </div>
+
+        <div class="card">
+            <h2>Values in Action: Interactive Adventure</h2>
+            <p>Put our school values into practice! Join this interactive adventure where you'll make choices that reflect our core values of Excellence, Integrity, Innovation, and Service.</p>
+            <div id="quiz-game-container" class="quiz-game-container"></div>
+        </div>
+
+        <h2 style="text-align: center; color: #800000; margin-top: 4rem;">Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-item">
+                <i class="ri-heart-line"></i>
+                <h3>Excellence</h3>
+                <p>Striving for the highest standards in everything we do</p>
+            </div>
+            <div class="value-item">
+                <i class="ri-team-line"></i>
+                <h3>Integrity</h3>
+                <p>Acting with honesty and strong moral principles</p>
+            </div>
+            <div class="value-item">
+                <i class="ri-lightbulb-line"></i>
+                <h3>Innovation</h3>
+                <p>Embracing new ideas and creative solutions</p>
+            </div>
+            <div class="value-item">
+                <i class="ri-hand-heart-line"></i>
+                <h3>Service</h3>
+                <p>Dedication to serving our community and society</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="index.js"></script>
+    <script src="js/quiz-game.js"></script>
+</body>
+</html>

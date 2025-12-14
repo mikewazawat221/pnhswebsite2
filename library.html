@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - Pantukan National High School</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="js/firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-storage-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/roles.js"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .library-hero {
+            min-height: 40vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('img/482126755_3815795225397266_217022161480009676_n.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .library-content {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .pdf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pdf-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .pdf-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(128,0,0,0.15);
+        }
+
+        .pdf-thumbnail {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #800000;
+        }
+
+        .pdf-title {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .pdf-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #800000;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: #600000;
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        .search-bar {
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #800000;
+            outline: none;
+            box-shadow: 0 0 10px rgba(128,0,0,0.1);
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="img/image.png" alt="">
+            <span>PANTUKAN NATIONAL HIGH SCHOOL</span>
+        </div>
+
+        <ul class="nav_items" id="nav_links">
+            <div class="item">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="index.html#services">SERVICES</a></li>
+                <li><a href="mission-vision.html">MISSION & VISION</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="index.html#about">ABOUT</a></li>
+                <li><a href="index.html#contact">CONTACT</a></li>
+            </div>
+        </ul>
+
+        <div class="nav_menu" id="menu_btn">
+            <i class="ri-menu-line"></i>
+        </div>
+    </nav>
+
+    <div class="library-hero">
+        <div>
+            <h1>School Library</h1>
+            <p>Access and download educational resources</p>
+        </div>
+    </div>
+
+    <div class="library-content">
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Search for documents..." id="searchInput">
+        </div>
+
+        <div id="library-dynamic" class="pdf-grid"></div>
+    </div>
+
+    <footer>
+        <div class="sec footer_container">
+            <div class="footer_col">
+                <h4>About Us</h4>
+                <ul class="footer_links">
+                    <li><a href="index.html#about">Our Mission</a></li>
+                    <li><a href="index.html#services">Key Features</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Contact</h4>
+                <ul class="footer_links">
+                    <li><a href="mailto:depedpantukannhs.shs@gmail.com">depedpantukannhs.shs@gmail.com</a></li>
+                    <li><a href="tel:(084)8250151">(084) 825 0151</a></li>
+                    <li><a href="#">Visit Our Campus</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Support</h4>
+                <ul class="footer_links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="student.html">Student Portal</a></li>
+                    <li><a href="admin.html" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+               <div class="footer_logo logo">
+                    <img src="img/image.png" alt="">
+                    <span>PANTUKAN NATIONAL HIGH SCHOOL</span>
+               </div>
+               <p class="para_1 footer_text">
+                    Pantukan National High School is committed to providing a nurturing environment for students to grow intellectually, socially, and emotionally.
+               </p>
+               <ul class="footer_socials">
+                    <li><a href="#"><i class="ri-instagram-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-twitter-fill"></i></a></li>
+               </ul>
+            </div>
+        </div>
+        <div class="footer_bar">
+            copyright @ 2024 Pantukan National High School. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Add staggered animation to PDF cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.pdf-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Enhanced search functionality with highlight
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.pdf-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.pdf-title');
+                const description = card.querySelector('.pdf-description');
+                const titleText = title.textContent.toLowerCase();
+                const descriptionText = description.textContent.toLowerCase();
+                
+                if (titleText.includes(searchTerm) || descriptionText.includes(searchTerm)) {
+                    card.style.display = '';
+                    card.style.transform = 'scale(1)';
+                    card.style.transition = 'all 0.3s ease';
+                    
+                    // Highlight matching text
+                    if (searchTerm) {
+                        highlightText(title, titleText, searchTerm);
+                        highlightText(description, descriptionText, searchTerm);
+                    } else {
+                        title.innerHTML = titleText;
+                        description.innerHTML = descriptionText;
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        function highlightText(element, text, searchTerm) {
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            element.innerHTML = text.replace(regex, '<span style="background-color: rgba(128,0,0,0.1); padding: 0 2px; border-radius: 3px;">$1</span>');
+        }
+
+        // Dynamic library render from admin-managed data
+        (function(){
+            const dynamic = document.getElementById('library-dynamic');
+            function isHttp() { return location.protocol.startsWith('http'); }
+            function hasFirebase() { return !!(window.FirebaseServices && window.FirebaseServices.db); }
+            function loadJSON(path) { return fetch(path).then(r => r.json()); }
+            function detectKind(u, mime, name) {
+                const ext = (name || u || '').toLowerCase();
+                if ((mime || '').startsWith('image/') || /\.(png|jpg|jpeg|gif|webp)$/.test(ext)) return 'image';
+                if (mime === 'application/pdf' || /\.pdf$/.test(ext)) return 'pdf';
+                if (/(msword|officedocument\.wordprocessingml\.document)/.test(mime) || /\.(doc|docx)$/.test(ext)) return 'word';
+                if (/(sheet|officedocument\.spreadsheetml\.sheet)/.test(mime) || /\.(xls|xlsx)$/.test(ext)) return 'excel';
+                if (/(powerpoint|officedocument\.presentationml\.presentation)/.test(mime) || /\.(ppt|pptx)$/.test(ext)) return 'ppt';
+                if (/text\//.test(mime) || /\.(txt|md|csv)$/.test(ext)) return 'text';
+                if (/zip|compressed/.test(mime) || /\.(zip|rar|7z)$/.test(ext)) return 'zip';
+                return 'other';
+            }
+            function iconForKind(kind) {
+                if (kind === 'image') return 'ri-image-line';
+                if (kind === 'pdf') return 'ri-file-pdf-line';
+                if (kind === 'word') return 'ri-file-word-line';
+                if (kind === 'excel') return 'ri-file-excel-line';
+                if (kind === 'ppt') return 'ri-file-ppt-line';
+                if (kind === 'text') return 'ri-file-text-line';
+                if (kind === 'zip') return 'ri-file-zip-line';
+                return 'ri-file-line';
+            }
+            function getLibraryData() {
+                const saved = localStorage.getItem('libraryItems');
+                if (saved) {
+                    try { return Promise.resolve(JSON.parse(saved)); } catch {}
+                }
+                if (hasFirebase()) {
+                    const db = window.FirebaseServices.db;
+                    return db.collection('content').doc('library').get()
+                        .then(doc => {
+                            const data = doc.exists ? doc.data().items : null;
+                            return Array.isArray(data) ? data : [];
+                        })
+                        .catch(() => []);
+                }
+                if (isHttp()) {
+                    return loadJSON('data/library.json').catch(() => []);
+                }
+                return Promise.resolve([]);
+            }
+            function render(items) {
+                dynamic.innerHTML = items.map(item => {
+                    const kind = item.kind || detectKind(item.url || '', item.type || '', item.name || '');
+                    const icon = iconForKind(kind);
+                    const thumb = kind === 'image'
+                        ? `<img src="${item.url}" alt="${item.title || ''}" style="width:100%;height:160px;object-fit:cover;border-radius:6px">`
+                        : `<div class="pdf-thumbnail"><i class="${icon}"></i></div>`;
+                    return `
+                        <div class="pdf-card">
+                            ${thumb}
+                            <h3 class="pdf-title">${item.title || item.name || ''}</h3>
+                            <p class="pdf-description">${item.description || ''}</p>
+                            <a href="${item.url}" class="download-btn" download><i class="ri-download-line"></i> Download</a>
+                        </div>
+                    `;
+                }).join('');
+            }
+            getLibraryData().then(render);
+        })();
+    </script>
+</body>
+</html>

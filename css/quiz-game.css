@@ -1,0 +1,275 @@
+.quiz-game-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(128, 0, 0, 0.15);
+    position: relative;
+    min-height: 400px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quiz-game-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(128, 0, 0, 0.2);
+}
+
+.game-character {
+    width: 80px;
+    height: 80px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23800000"/><circle cx="35" cy="40" r="5" fill="white"/><circle cx="65" cy="40" r="5" fill="white"/><path d="M 30 60 Q 50 80 70 60" stroke="white" fill="none" stroke-width="3"/></svg>') center/contain no-repeat;
+    position: absolute;
+    bottom: 30px;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    filter: drop-shadow(0 5px 15px rgba(128, 0, 0, 0.3));
+    transform-origin: bottom center;
+}
+
+.game-character.happy {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23800000"/><circle cx="35" cy="40" r="5" fill="white"/><circle cx="65" cy="40" r="5" fill="white"/><path d="M 30 60 Q 50 70 70 60" stroke="white" fill="none" stroke-width="3"/></svg>') center/contain no-repeat;
+    transform: translateY(-20px) scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 8px 20px rgba(128, 0, 0, 0.4));
+}
+
+.game-character.sad {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23800000"/><circle cx="35" cy="40" r="5" fill="white"/><circle cx="65" cy="40" r="5" fill="white"/><path d="M 30 70 Q 50 60 70 70" stroke="white" fill="none" stroke-width="3"/></svg>') center/contain no-repeat;
+    transform: translateY(5px);
+}
+
+.game-scenario {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.game-scenario h3 {
+    color: #800000;
+    margin-bottom: 1rem;
+}
+
+.game-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.choice-btn {
+    background: #fff;
+    border: 2px solid #800000;
+    padding: 1.2rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: left;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.choice-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(128, 0, 0, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+    z-index: -1;
+}
+
+.choice-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.choice-btn:hover {
+    background: #800000;
+    color: white;
+    transform: translateX(10px);
+}
+
+.game-progress {
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 5px;
+    margin: 2rem 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #800000;
+    transition: width 0.5s ease;
+}
+
+.game-score {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #800000;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.game-feedback {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: 1.5rem 3rem;
+    border-radius: 20px;
+    animation: feedbackPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes feedbackPop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.game-feedback.correct {
+    background: rgba(40, 167, 69, 0.9);
+}
+
+.game-feedback.incorrect {
+    background: rgba(220, 53, 69, 0.9);
+}
+
+.game-complete {
+    text-align: center;
+    padding: 2rem;
+}
+
+.game-complete h2 {
+    color: #800000;
+    margin-bottom: 1rem;
+}
+
+.game-complete button {
+    background: linear-gradient(135deg, #800000 0%, #600000 100%);
+    color: white;
+    border: none;
+    padding: 1.2rem 2.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 5px 15px rgba(128, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.game-complete button:hover {
+    transform: scale(1.1);
+    background: #600000;
+}
+
+.value-badge {
+    background: linear-gradient(135deg, #800000 0%, #600000 100%);
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(128, 0, 0, 0.3);
+}
+
+.achievement-badge {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.achievement-badge.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.achievement-badge.gold {
+    background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+}
+
+.achievement-badge.silver {
+    background: linear-gradient(135deg, #c0c0c0 0%, #808080 100%);
+    box-shadow: 0 10px 30px rgba(192, 192, 192, 0.3);
+}
+
+.achievement-badge.bronze {
+    background: linear-gradient(135deg, #cd7f32 0%, #a0522d 100%);
+    box-shadow: 0 10px 30px rgba(205, 127, 50, 0.3);
+}
+
+.achievement-badge.standard {
+    background: linear-gradient(135deg, #800000 0%, #600000 100%);
+    box-shadow: 0 10px 30px rgba(128, 0, 0, 0.3);
+}
+
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: particleAnimation 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes particleAnimation {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(var(--angle)) translateY(var(--distance)) scale(1);
+        opacity: 0;
+    }
+}
+
+.correct-choice {
+    background: rgba(40, 167, 69, 0.2) !important;
+    border-color: #28a745 !important;
+    color: #28a745 !important;
+    transform: translateX(10px);
+}
+
+.wrong-choice {
+    background: rgba(220, 53, 69, 0.2) !important;
+    border-color: #dc3545 !important;
+    color: #dc3545 !important;
+    transform: translateX(10px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

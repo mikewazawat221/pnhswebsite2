@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - PNHS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="js/firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="img/image.png" alt="">
+            <span>PANTUKAN NATIONAL HIGH SCHOOL</span>
+        </div>
+        <ul class="nav_items" id="nav_links">
+            <div class="item">
+                <li><a href="index.html#home">HOME</a></li>
+                <li><a href="index.html#services">SERVICES</a></li>
+                <li><a href="mission-vision.html">MISSION & VISION</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="index.html#about">ABOUT</a></li>
+                <li><a href="index.html#contact">CONTACT</a></li>
+            </div>
+        </ul>
+        <div class="nav_menu" id="menu_btn">
+            <i class="ri-menu-line"></i>
+        </div>
+    </nav>
+
+    <section class="sec" style="padding-top:120px">
+        <h1 class="heading">Student Portal</h1>
+        <div id="student-login" class="box" style="max-width:700px;margin:auto">
+            <div class="boxes" style="width:100%">
+                <h2 class="sub_heading">Login</h2>
+                <input type="text" id="student-username" placeholder="Student ID or Email" style="margin-bottom:10px">
+                <input type="password" id="student-password" placeholder="Password" style="margin-bottom:10px">
+                <button class="btn" id="student-login-btn">Login</button>
+                <p class="para_1" id="student-login-msg" style="color:#b00020;margin-top:10px"></p>
+            </div>
+            <div class="boxes" style="width:100%;margin-top:20px">
+                <h2 class="sub_heading">Sign Up</h2>
+                <input type="text" id="signup-name" placeholder="Full Name" style="margin-bottom:10px">
+                <input type="text" id="signup-email" placeholder="Email" style="margin-bottom:10px">
+                <input type="password" id="signup-password" placeholder="Password" style="margin-bottom:10px">
+                <button class="btn" id="student-signup-btn">Create Account</button>
+                <button class="btn" id="student-reset-btn" style="margin-left:10px">Reset Password</button>
+                <p class="para_1" id="student-signup-msg" style="color:#b00020;margin-top:10px"></p>
+            </div>
+        </div>
+
+        <div id="student-content" style="display:none">
+            <div class="box">
+                <div class="boxes" style="width:100%">
+                    <h2 class="sub_heading">Welcome</h2>
+                    <p class="para_1">Hello, <span id="student-name"></span></p>
+                    <button class="btn" id="student-logout">Logout</button>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="boxes" style="width:100%">
+                    <h2 class="sub_heading">Latest News</h2>
+                    <div class="news-container">
+                        <div class="news-scroll" id="student-news"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="sec footer_container">
+            <div class="footer_col">
+                <h4>About Us</h4>
+                <ul class="footer_links">
+                    <li><a href="index.html#about">Our Mission</a></li>
+                    <li><a href="index.html#services">Key Features</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Contact</h4>
+                <ul class="footer_links">
+                    <li><a href="mailto:depedpantukannhs.shs@gmail.com">depedpantukannhs.shs@gmail.com</a></li>
+                    <li><a href="tel:(084)8250151">(084) 825 0151</a></li>
+                    <li><a href="#">Visit Our Campus</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Support</h4>
+                <ul class="footer_links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="student.html">Student Portal</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

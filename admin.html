@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - PNHS Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="js/firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-storage-compat.js"></script>
+    <script src="js/firebase.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="img/image.png" alt="">
+            <span>PANTUKAN NATIONAL HIGH SCHOOL</span>
+        </div>
+        <ul class="nav_items" id="nav_links">
+            <div class="item">
+                <li><a href="index.html#home">HOME</a></li>
+                <li><a href="index.html#services">SERVICES</a></li>
+                <li><a href="mission-vision.html">MISSION & VISION</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="index.html#about">ABOUT</a></li>
+                <li><a href="index.html#contact">CONTACT</a></li>
+            </div>
+        </ul>
+        <div class="nav_menu" id="menu_btn">
+            <i class="ri-menu-line"></i>
+        </div>
+    </nav>
+
+    <section class="sec" style="padding-top:120px">
+        <h1 class="heading">Admin Panel</h1>
+        <div id="admin-login" class="box" style="max-width:700px;margin:auto">
+            <div class="boxes" style="width:100%">
+                <h2 class="sub_heading">Login</h2>
+                <input type="text" id="admin-username" placeholder="Username" style="margin-bottom:10px">
+                <input type="password" id="admin-password" placeholder="Password" style="margin-bottom:10px">
+                <button class="btn" id="admin-login-btn">Login</button>
+                <p class="para_1" id="admin-login-msg" style="color:#b00020;margin-top:10px"></p>
+                <p class="para_1" style="margin-top:10px;color:#555">Default (no Firebase): username <code>123456</code>, password <code>12345</code>. With Firebase: use your email/password.</p>
+            </div>
+        </div>
+
+        <div id="admin-content" style="display:none">
+            <div class="box">
+                <div class="boxes" style="width:100%">
+                    <h2 class="sub_heading">Gallery Manager</h2>
+                    <p class="para_1" id="admin-status" style="margin-bottom:10px;color:#555"></p>
+                    <div id="gallery-list" class="gallery-container" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px"></div>
+                    <div style="margin-top:15px">
+                        <input type="text" id="new-gallery-src" placeholder="Image URL" style="margin-right:10px">
+                        <input type="text" id="new-gallery-caption" placeholder="Caption" style="margin-right:10px">
+                        <button class="btn" id="add-gallery-item">Add</button>
+                        <button class="btn" id="save-gallery">Save</button>
+                        <button class="btn" id="export-gallery">Export JSON</button>
+                        <input type="file" id="import-gallery" accept="application/json" style="margin-left:10px">
+                        <input type="file" id="upload-gallery-file" accept="image/*" style="margin-left:10px">
+                        <button class="btn" id="upload-gallery-btn">Upload & Add</button>
+                        <small style="margin-left:10px;color:#555">Accepts: PNG, JPG, GIF</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="boxes" style="width:100%">
+                    <h2 class="sub_heading">News Manager</h2>
+                    <div id="news-list" class="news-container">
+                        <div class="news-scroll" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px"></div>
+                    </div>
+                    <div style="margin-top:15px">
+                        <input type="text" id="new-news-src" placeholder="Image URL" style="margin-right:10px">
+                        <input type="text" id="new-news-title" placeholder="Title" style="margin-right:10px">
+                        <input type="text" id="new-news-text" placeholder="Text" style="margin-right:10px">
+                        <input type="text" id="new-news-date" placeholder="Date" style="margin-right:10px">
+                        <button class="btn" id="add-news-item">Add</button>
+                        <button class="btn" id="save-news">Save</button>
+                        <button class="btn" id="export-news">Export JSON</button>
+                        <input type="file" id="import-news" accept="application/json" style="margin-left:10px">
+                        <input type="file" id="upload-news-file" accept="image/*" style="margin-left:10px">
+                        <button class="btn" id="upload-news-btn">Upload & Set</button>
+                        <small style="margin-left:10px;color:#555">Accepts: PNG, JPG, GIF</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="boxes" style="width:100%">
+                    <h2 class="sub_heading">Library Manager</h2>
+                    <div id="library-list" class="pdf-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px"></div>
+                    <div style="margin-top:15px">
+                        <input type="text" id="new-library-url" placeholder="File URL (optional if uploading)" style="margin-right:10px">
+                        <input type="text" id="new-library-title" placeholder="Title" style="margin-right:10px">
+                        <input type="text" id="new-library-description" placeholder="Description" style="margin-right:10px">
+                        <button class="btn" id="add-library-item">Add</button>
+                        <button class="btn" id="save-library">Save</button>
+                        <button class="btn" id="export-library">Export JSON</button>
+                        <input type="file" id="import-library" accept="application/json" style="margin-left:10px">
+                    </div>
+                    <div style="margin-top:10px">
+                        <input type="file" id="upload-library-file" accept="*/*" style="margin-right:10px">
+                        <button class="btn" id="upload-library-btn">Upload & Add</button>
+                        <small style="margin-left:10px;color:#555">Accepts: Images, PDF, Word, Excel, PPT, Text, Zip</small>
+                        <span id="library-file-type" style="margin-left:10px;color:#800000">No file selected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="sec footer_container">
+            <div class="footer_col">
+                <h4>About Us</h4>
+                <ul class="footer_links">
+                    <li><a href="index.html#about">Our Mission</a></li>
+                    <li><a href="index.html#services">Key Features</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Contact</h4>
+                <ul class="footer_links">
+                    <li><a href="mailto:depedpantukannhs.shs@gmail.com">depedpantukannhs.shs@gmail.com</a></li>
+                    <li><a href="tel:(084)8250151">(084) 825 0151</a></li>
+                    <li><a href="#">Visit Our Campus</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Support</h4>
+                <ul class="footer_links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="student.html">Student Portal</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
